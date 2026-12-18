@@ -361,6 +361,17 @@ section { padding: 5rem 0; background: transparent; }
 #about { background: rgba(17, 24, 39, 0.85); }
 
 .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+.about-grid--photo { grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; }
+
+.about-headshot {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
 
 .about-text p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 1.02rem; }
 .about-text strong { color: var(--accent-light); font-weight: 600; }
@@ -769,8 +780,10 @@ footer {
     .highlight-number { font-size: 1.4rem; }
     .highlight-label { font-size: 0.65rem; }
 
-    .about-grid { grid-template-columns: 1fr; }
+    .about-grid,
+    .about-grid--photo { grid-template-columns: 1fr; gap: 1.5rem; }
     .about-photo { text-align: center; }
+    .about-headshot { width: 140px; height: 140px; }
     .about-stats { flex-direction: column; }
 
     .skills-grid { grid-template-columns: 1fr; }
