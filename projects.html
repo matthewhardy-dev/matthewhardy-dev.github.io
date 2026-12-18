@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Matthew Hardy</title>
-    <meta name="description" content="25+ internal tools, automation platforms, and SQL analytics built to solve real operational challenges at scale.">
+    <meta name="description" content="30+ internal tools, automation platforms, and SQL analytics built to solve real operational challenges at scale.">
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projects | Matthew Hardy — Data Engineering &amp; Automation">
@@ -94,7 +94,7 @@
     <div class="container">
         <div class="projects-hero">
             <a href="index.html" class="back-link">&larr; Back to Home</a>
-            <h1>Projects <span class="project-count">16</span></h1>
+            <h1>Projects <span class="project-count">22</span></h1>
             <p>Internal tools and automation platforms built to solve real operational challenges at scale.</p>
             <div class="filter-tabs">
                 <button class="filter-tab active" data-filter="all">All</button>
@@ -125,6 +125,75 @@
                     <span>AWS</span><span>S3</span><span>CloudFront</span><span>QuickSight</span><span>Redshift</span><span>SQL</span><span>Chart.js</span><span>IAM</span>
                 </div>
                 <button class="screenshot-btn" onclick="openLightbox(['screenshots/aws_account.png','screenshots/fleet.png','screenshots/cloud.png','screenshots/ssh.png','screenshots/scorecard.png','screenshots/scorecard1.png','screenshots/scorecard2.png'])">View Screenshots</button>
+            </div>
+
+            <!-- Inventory Aging Explorer -->
+            <div class="project-card" data-category="web">
+                <div class="project-icon"><i data-lucide="hourglass" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
+                <h3>Inventory Aging Explorer</h3>
+                <div class="project-subtitle">Internal Web App &bull; BI Dashboard &bull; 7 Sites</div>
+                <p>Internal web app and companion BI dashboard showing how long inventory has been sitting in every distribution center &mdash; about 6 million container lines across 7 sites, refreshed automatically each day.</p>
+                <ul class="project-features">
+                    <li>Scheduled Spark SQL jobs per site land daily extracts in S3</li>
+                    <li>Lambda pre-summarizes multi-GB files so the browser stays fast</li>
+                    <li>Age bands, product-group and owner breakdowns, oldest-first list with CSV export</li>
+                    <li>IAM-authenticated API Gateway with short-lived presigned links; private, encrypted bucket</li>
+                    <li>Single sign-on reader access to the full dataset in the BI dashboard</li>
+                </ul>
+                <div class="project-tech">
+                    <span>AWS Lambda</span><span>API Gateway</span><span>S3</span><span>QuickSight</span><span>Spark SQL</span><span>EventBridge</span><span>JavaScript</span><span>IAM</span>
+                </div>
+            </div>
+
+            <!-- Root-Cause Analyzers -->
+            <div class="project-card" data-category="web">
+                <div class="project-icon"><i data-lucide="search-check" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
+                <h3>Inventory Root-Cause Analyzers</h3>
+                <div class="project-subtitle">Loss Research &bull; Error Attribution</div>
+                <p>Two research tools that explain why inventory went missing, was found, or was adjusted in bulk. Each one traces the units through receiving, stowing, picking, audits and inbound transfers, then names the most likely source of the error.</p>
+                <ul class="project-features">
+                    <li>Weekly top-10 missing/found items ranked by cost, plus a daily large-adjustment queue with due-time tracking</li>
+                    <li>Rule engine separates in-building errors from shortages at the sending site</li>
+                    <li>Container trail, timeline and pre-filled research comment ready to paste</li>
+                    <li>Hosted internally with automatic daily data loads; dark and light themes</li>
+                </ul>
+                <div class="project-tech">
+                    <span>Spark SQL</span><span>JavaScript</span><span>HTML/CSS</span><span>S3</span><span>Data Modeling</span>
+                </div>
+            </div>
+
+            <!-- Report Email Suite -->
+            <div class="project-card" data-category="web">
+                <div class="project-icon"><i data-lucide="mail-check" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
+                <h3>Automated Report Email Suite</h3>
+                <div class="project-subtitle">Serverless &bull; Scheduled Delivery</div>
+                <p>A family of daily and weekly operational reports delivered by email with no manual steps: consolidation lists, safety-weight items, expired and defective stock, pallet-tag errors, and safety-audit trends.</p>
+                <ul class="project-features">
+                    <li>S3 events and EventBridge schedules trigger Lambda, which sends through SES</li>
+                    <li>Custom verified sending domain with DKIM, DMARC and custom MAIL FROM</li>
+                    <li>Shared HTML template: KPI boxes, clean tables, inbox preview line and CSV attachment</li>
+                    <li>Unit-tested handlers with one-command deploy and rollback</li>
+                </ul>
+                <div class="project-tech">
+                    <span>AWS Lambda</span><span>SES</span><span>S3</span><span>EventBridge</span><span>Route 53</span><span>Python</span>
+                </div>
+            </div>
+
+            <!-- Live Operations Dashboard -->
+            <div class="project-card" data-category="web">
+                <div class="project-icon"><i data-lucide="activity" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
+                <h3>Live Operations Dashboard</h3>
+                <div class="project-subtitle">Real-Time &bull; Infrastructure as Code</div>
+                <p>Single-page dashboard that pushes live operational numbers to the browser over WebSockets instead of making users refresh.</p>
+                <ul class="project-features">
+                    <li>React app served from a private S3 bucket through CloudFront</li>
+                    <li>Lambda poller queries Athena and fans updates out over a WebSocket API</li>
+                    <li>Connection and state tracking in DynamoDB</li>
+                    <li>Entire stack defined in Terraform</li>
+                </ul>
+                <div class="project-tech">
+                    <span>React</span><span>Terraform</span><span>API Gateway WebSocket</span><span>Athena</span><span>DynamoDB</span><span>CloudFront</span>
+                </div>
             </div>
 
             <!-- Goldilocks -->
@@ -204,14 +273,15 @@
                 <div class="project-icon"><i data-lucide="file-warning" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
                 <h3>WAVE DPT &mdash; Damaged Inventory Report</h3>
                 <div class="project-subtitle">Quality Monitoring &bull; Automated Reporting</div>
-                <p>Automated scraper and reporting tool for quality-system damaged inventory data. Generates actionable reports for governance and deletion cost tracking.</p>
+                <p>Automated scraper and reporting tool for damaged-inventory deletions across 7 distribution centers. Runs unattended every weekday morning and publishes the week-to-date report to a shared team drive.</p>
                 <ul class="project-features">
-                    <li>Automated quality-system data scraping</li>
-                    <li>Excel-based damaged inventory adjustment tracking</li>
-                    <li>Configurable warehouse and report parameters</li>
+                    <li>Headless browser scrape with completeness checks and automatic retry</li>
+                    <li>Units and dollar value by site, plus the top 5 users per site</li>
+                    <li>Builds the formatted Excel report and uploads it to the team drive</li>
+                    <li>Year-to-date pull tool with checkpoints so long runs can resume</li>
                 </ul>
                 <div class="project-tech">
-                    <span>Python</span><span>Selenium</span><span>Excel/VBA</span><span>JSON Config</span>
+                    <span>Python</span><span>Selenium</span><span>Excel/VBA</span><span>Task Scheduler</span><span>JSON Config</span>
                 </div>
                 <button class="screenshot-btn" onclick="openLightbox(['screenshots/FCQuality SSD.png','screenshots/FCQuality SSD1.png','screenshots/FCQuality SSD2.png','screenshots/FCQuality SSD3.png'])">View Screenshots</button>
             </div>
@@ -374,6 +444,22 @@
                 </div>
             </div>
 
+            <!-- Bin Etiquette Compliance -->
+            <div class="project-card" data-category="sql">
+                <div class="project-icon"><i data-lucide="clipboard-check" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
+                <h3>Storage Compliance Audit Report</h3>
+                <div class="project-subtitle">Quality &bull; Weekly Network Report</div>
+                <p>Weekly report across 7 distribution centers that ties each failed storage audit to the last associate who touched the location, so managers can follow up with the right person.</p>
+                <ul class="project-features">
+                    <li>Joins audit results with stow, pick and task history to find the last touch</li>
+                    <li>Top offenders per site with supervisor and shift context</li>
+                    <li>Designed under a formal data-privacy review: descriptive only, minimal fields</li>
+                </ul>
+                <div class="project-tech">
+                    <span>SQL</span><span>Spark SQL</span><span>Window Functions</span><span>Lambda</span><span>SES</span>
+                </div>
+            </div>
+
             <!-- TOT Detection -->
             <div class="project-card" data-category="sql">
                 <div class="project-icon"><i data-lucide="timer" style="width:28px;height:28px;color:var(--accent-light)"></i></div>
@@ -487,7 +573,7 @@
                     d.style.display = (filter === 'all' || filter === 'sql') ? '' : 'none';
                 }
             });
-            countBadge.textContent = filter === 'all' ? '16' : count;
+            countBadge.textContent = filter === 'all' ? '22' : count;
         });
     });
 

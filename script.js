@@ -21,7 +21,7 @@ const typedEl = document.getElementById('typed-text');
 if (typedEl) {
     const phrases = [
         "I own the AWS account powering 7 warehouses.",
-        "25+ tools built. 12 pipelines automated. Zero downtime.",
+        "30+ tools built. 20+ pipelines automated. Zero downtime.",
         "From raw data to executive-ready insights at scale.",
         "Peers at other sites request my tools without being asked.",
         "EventBridge → Glue → S3 → Lambda → SES. Fully serverless."
